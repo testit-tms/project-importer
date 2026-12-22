@@ -2060,7 +2060,8 @@ namespace ImporterTests
                 new Dictionary<string, object>(), new List<TagModel>(),
                 new List<StepModel>(), new List<StepModel>(), new List<StepModel>(),
                 new List<StepModel>(), new List<StepModel>(), new List<IterationModel>(),
-                new List<AutoTestModel>(), new List<AttachmentModel>(), new List<LinkModel>(),
+                new List<AutoTestModel>(), new List<RelatedTestCaseApiModel>(),
+                new List<AttachmentModel>(), new List<LinkModel>(),
                 new List<WorkItemParameterKeyApiResult>(), false);
 
     }

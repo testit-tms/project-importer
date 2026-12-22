@@ -51,7 +51,7 @@ namespace TestIT.AdaptersApi.Model
         /// <param name="code">Optional code identifier for the attribute..</param>
         /// <param name="type">Type of the attribute. (required).</param>
         /// <param name="options">Collection of the attribute options. (required).</param>
-        /// <param name="targets">Collection of the attribute targets.   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans). (required).</param>
+        /// <param name="targets">Collection of the attribute targets.      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans). (required).</param>
         /// <param name="isReadOnly">Indicates if the attribute is read-only. (required).</param>
         /// <param name="isDeleted">Indicates if the attribute is deleted. (required).</param>
         /// <param name="isSystem">Indicates if the attribute is system. (required).</param>
@@ -112,9 +112,9 @@ namespace TestIT.AdaptersApi.Model
         public List<CustomAttributeOptionModel> Options { get; set; }
 
         /// <summary>
-        /// Collection of the attribute targets.   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).
+        /// Collection of the attribute targets.      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).
         /// </summary>
-        /// <value>Collection of the attribute targets.   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).</value>
+        /// <value>Collection of the attribute targets.      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).</value>
         [DataMember(Name = "targets", IsRequired = true, EmitDefaultValue = true)]
         public List<string> Targets { get; set; }
 

@@ -27,31 +27,45 @@ using OpenAPIDateConverter = TestIT.AdaptersApi.Client.OpenAPIDateConverter;
 namespace TestIT.AdaptersApi.Model
 {
     /// <summary>
-    /// AutoTestCaseApiModel
+    /// TestPlanGroupByStatusCode
     /// </summary>
-    [DataContract(Name = "AutoTestCaseApiModel")]
-    public partial class AutoTestCaseApiModel : IValidatableObject
+    [DataContract(Name = "TestPlanGroupByStatusCode")]
+    public partial class TestPlanGroupByStatusCode : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="AutoTestCaseApiModel" /> class.
+        /// Initializes a new instance of the <see cref="TestPlanGroupByStatusCode" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected AutoTestCaseApiModel() { }
+        protected TestPlanGroupByStatusCode() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="AutoTestCaseApiModel" /> class.
+        /// Initializes a new instance of the <see cref="TestPlanGroupByStatusCode" /> class.
         /// </summary>
-        /// <param name="id">Unique identifier of the automated test case (required).</param>
-        public AutoTestCaseApiModel(Guid id = default)
+        /// <param name="statusCode">Code of the test point status (required).</param>
+        /// <param name="value">Number of test points with the status code (required).</param>
+        public TestPlanGroupByStatusCode(string statusCode = default, long value = default)
         {
-            this.Id = id;
+            // to ensure "statusCode" is required (not null)
+            if (statusCode == null)
+            {
+                throw new ArgumentNullException("statusCode is a required property for TestPlanGroupByStatusCode and cannot be null");
+            }
+            this.StatusCode = statusCode;
+            this.Value = value;
         }
 
         /// <summary>
-        /// Unique identifier of the automated test case
+        /// Code of the test point status
         /// </summary>
-        /// <value>Unique identifier of the automated test case</value>
-        [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public Guid Id { get; set; }
+        /// <value>Code of the test point status</value>
+        [DataMember(Name = "statusCode", IsRequired = true, EmitDefaultValue = true)]
+        public string StatusCode { get; set; }
+
+        /// <summary>
+        /// Number of test points with the status code
+        /// </summary>
+        /// <value>Number of test points with the status code</value>
+        [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
+        public long Value { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -60,8 +74,9 @@ namespace TestIT.AdaptersApi.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class AutoTestCaseApiModel {\n");
-            sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("class TestPlanGroupByStatusCode {\n");
+            sb.Append("  StatusCode: ").Append(StatusCode).Append("\n");
+            sb.Append("  Value: ").Append(Value).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
