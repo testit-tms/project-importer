@@ -71,7 +71,7 @@ namespace TestIT.AdaptersApi.Model
         /// <param name="duration">Duration of the work item in milliseconds (required).</param>
         /// <param name="state">State of the work item (required).</param>
         /// <param name="priority">Priority level of the work item (required).</param>
-        /// <param name="isAutomated">isAutomated (required).</param>
+        /// <param name="isAutomated">Indicates whether the work item is automated (required).</param>
         /// <param name="attributes">Set of custom attributes associated with the work item (required).</param>
         /// <param name="tags">Set of tags applied to the work item (required).</param>
         /// <param name="sectionPreconditionSteps">Set of section precondition steps that need to be executed before starting the work item steps (required).</param>
@@ -81,11 +81,13 @@ namespace TestIT.AdaptersApi.Model
         /// <param name="postconditionSteps">Set of postcondition steps that are executed after completing the main steps (required).</param>
         /// <param name="iterations">Associated iterations linked to the work item (required).</param>
         /// <param name="autoTests">Automated tests associated with the work item (required).</param>
+        /// <param name="relatedWorkItems">Set of related test cases linked to the work item.  If the current work item is manual test case, the field contains related auto test cases.  If the current work item is auto test case, the field contains related manual test cases. (required).</param>
         /// <param name="attachments">Files attached to the work item (required).</param>
         /// <param name="links">Set of links related to the work item (required).</param>
         /// <param name="parameters">Set of parameters related to the work item (required).</param>
         /// <param name="isDeleted">Indicates whether the work item is marked as deleted (required).</param>
-        public WorkItemApiResult(Guid id = default, long globalId = default, Guid projectId = default, Guid sectionId = default, string name = default, string description = default, WorkItemEntityTypeApiModel entityTypeName = default, int duration = default, WorkItemStateApiModel state = default, WorkItemPriorityApiModel priority = default, bool isAutomated = default, Dictionary<string, Object> attributes = default, List<TagModel> tags = default, List<StepModel> sectionPreconditionSteps = default, List<StepModel> sectionPostconditionSteps = default, List<StepModel> preconditionSteps = default, List<StepModel> steps = default, List<StepModel> postconditionSteps = default, List<IterationModel> iterations = default, List<AutoTestModel> autoTests = default, List<AttachmentModel> attachments = default, List<LinkModel> links = default, List<WorkItemParameterKeyApiResult> parameters = default, bool isDeleted = default)
+        /// <param name="varNamespace">Full namespace of the work item.</param>
+        public WorkItemApiResult(Guid id = default, long globalId = default, Guid projectId = default, Guid sectionId = default, string name = default, string description = default, WorkItemEntityTypeApiModel entityTypeName = default, int duration = default, WorkItemStateApiModel state = default, WorkItemPriorityApiModel priority = default, bool isAutomated = default, Dictionary<string, Object> attributes = default, List<TagModel> tags = default, List<StepModel> sectionPreconditionSteps = default, List<StepModel> sectionPostconditionSteps = default, List<StepModel> preconditionSteps = default, List<StepModel> steps = default, List<StepModel> postconditionSteps = default, List<IterationModel> iterations = default, List<AutoTestModel> autoTests = default, List<RelatedTestCaseApiModel> relatedWorkItems = default, List<AttachmentModel> attachments = default, List<LinkModel> links = default, List<WorkItemParameterKeyApiResult> parameters = default, bool isDeleted = default, string varNamespace = default)
         {
             this.Id = id;
             this.GlobalId = globalId;
@@ -156,6 +158,12 @@ namespace TestIT.AdaptersApi.Model
                 throw new ArgumentNullException("autoTests is a required property for WorkItemApiResult and cannot be null");
             }
             this.AutoTests = autoTests;
+            // to ensure "relatedWorkItems" is required (not null)
+            if (relatedWorkItems == null)
+            {
+                throw new ArgumentNullException("relatedWorkItems is a required property for WorkItemApiResult and cannot be null");
+            }
+            this.RelatedWorkItems = relatedWorkItems;
             // to ensure "attachments" is required (not null)
             if (attachments == null)
             {
@@ -176,6 +184,7 @@ namespace TestIT.AdaptersApi.Model
             this.Parameters = parameters;
             this.IsDeleted = isDeleted;
             this.Description = description;
+            this.Namespace = varNamespace;
         }
 
         /// <summary>
@@ -228,8 +237,9 @@ namespace TestIT.AdaptersApi.Model
         public int Duration { get; set; }
 
         /// <summary>
-        /// Gets or Sets IsAutomated
+        /// Indicates whether the work item is automated
         /// </summary>
+        /// <value>Indicates whether the work item is automated</value>
         [DataMember(Name = "isAutomated", IsRequired = true, EmitDefaultValue = true)]
         public bool IsAutomated { get; set; }
 
@@ -297,6 +307,13 @@ namespace TestIT.AdaptersApi.Model
         public List<AutoTestModel> AutoTests { get; set; }
 
         /// <summary>
+        /// Set of related test cases linked to the work item.  If the current work item is manual test case, the field contains related auto test cases.  If the current work item is auto test case, the field contains related manual test cases.
+        /// </summary>
+        /// <value>Set of related test cases linked to the work item.  If the current work item is manual test case, the field contains related auto test cases.  If the current work item is auto test case, the field contains related manual test cases.</value>
+        [DataMember(Name = "relatedWorkItems", IsRequired = true, EmitDefaultValue = true)]
+        public List<RelatedTestCaseApiModel> RelatedWorkItems { get; set; }
+
+        /// <summary>
         /// Files attached to the work item
         /// </summary>
         /// <value>Files attached to the work item</value>
@@ -323,6 +340,13 @@ namespace TestIT.AdaptersApi.Model
         /// <value>Indicates whether the work item is marked as deleted</value>
         [DataMember(Name = "isDeleted", IsRequired = true, EmitDefaultValue = true)]
         public bool IsDeleted { get; set; }
+
+        /// <summary>
+        /// Full namespace of the work item
+        /// </summary>
+        /// <value>Full namespace of the work item</value>
+        [DataMember(Name = "namespace", EmitDefaultValue = true)]
+        public string Namespace { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -352,10 +376,12 @@ namespace TestIT.AdaptersApi.Model
             sb.Append("  PostconditionSteps: ").Append(PostconditionSteps).Append("\n");
             sb.Append("  Iterations: ").Append(Iterations).Append("\n");
             sb.Append("  AutoTests: ").Append(AutoTests).Append("\n");
+            sb.Append("  RelatedWorkItems: ").Append(RelatedWorkItems).Append("\n");
             sb.Append("  Attachments: ").Append(Attachments).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("  Parameters: ").Append(Parameters).Append("\n");
             sb.Append("  IsDeleted: ").Append(IsDeleted).Append("\n");
+            sb.Append("  Namespace: ").Append(Namespace).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

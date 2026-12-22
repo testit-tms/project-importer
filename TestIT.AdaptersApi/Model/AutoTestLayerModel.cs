@@ -27,64 +27,43 @@ using OpenAPIDateConverter = TestIT.AdaptersApi.Client.OpenAPIDateConverter;
 namespace TestIT.AdaptersApi.Model
 {
     /// <summary>
-    /// ParameterShortApiResult
+    /// Model of auto test layer for use in responses.
     /// </summary>
-    [DataContract(Name = "ParameterShortApiResult")]
-    public partial class ParameterShortApiResult : IValidatableObject
+    [DataContract(Name = "AutoTestLayerModel")]
+    public partial class AutoTestLayerModel : IValidatableObject
     {
+
         /// <summary>
-        /// Initializes a new instance of the <see cref="ParameterShortApiResult" /> class.
+        /// Source of the test pyramid layer.
+        /// </summary>
+        /// <value>Source of the test pyramid layer.</value>
+        [DataMember(Name = "source", IsRequired = true, EmitDefaultValue = true)]
+        public LayerSource Source { get; set; }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AutoTestLayerModel" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected ParameterShortApiResult() { }
+        protected AutoTestLayerModel() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="ParameterShortApiResult" /> class.
+        /// Initializes a new instance of the <see cref="AutoTestLayerModel" /> class.
         /// </summary>
-        /// <param name="id">id (required).</param>
-        /// <param name="parameterKeyId">parameterKeyId (required).</param>
-        /// <param name="value">Value of the parameter (required).</param>
-        /// <param name="name">Key of the parameter (required).</param>
-        public ParameterShortApiResult(Guid id = default, Guid parameterKeyId = default, string value = default, string name = default)
+        /// <param name="name">Name of the test pyramid layer. (required).</param>
+        /// <param name="source">Source of the test pyramid layer. (required).</param>
+        public AutoTestLayerModel(string name = default, LayerSource source = default)
         {
-            this.Id = id;
-            this.ParameterKeyId = parameterKeyId;
-            // to ensure "value" is required (not null)
-            if (value == null)
-            {
-                throw new ArgumentNullException("value is a required property for ParameterShortApiResult and cannot be null");
-            }
-            this.Value = value;
             // to ensure "name" is required (not null)
             if (name == null)
             {
-                throw new ArgumentNullException("name is a required property for ParameterShortApiResult and cannot be null");
+                throw new ArgumentNullException("name is a required property for AutoTestLayerModel and cannot be null");
             }
             this.Name = name;
+            this.Source = source;
         }
 
         /// <summary>
-        /// Gets or Sets Id
+        /// Name of the test pyramid layer.
         /// </summary>
-        [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public Guid Id { get; set; }
-
-        /// <summary>
-        /// Gets or Sets ParameterKeyId
-        /// </summary>
-        [DataMember(Name = "parameterKeyId", IsRequired = true, EmitDefaultValue = true)]
-        public Guid ParameterKeyId { get; set; }
-
-        /// <summary>
-        /// Value of the parameter
-        /// </summary>
-        /// <value>Value of the parameter</value>
-        [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
-        public string Value { get; set; }
-
-        /// <summary>
-        /// Key of the parameter
-        /// </summary>
-        /// <value>Key of the parameter</value>
+        /// <value>Name of the test pyramid layer.</value>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
         public string Name { get; set; }
 
@@ -95,11 +74,9 @@ namespace TestIT.AdaptersApi.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class ParameterShortApiResult {\n");
-            sb.Append("  Id: ").Append(Id).Append("\n");
-            sb.Append("  ParameterKeyId: ").Append(ParameterKeyId).Append("\n");
-            sb.Append("  Value: ").Append(Value).Append("\n");
+            sb.Append("class AutoTestLayerModel {\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  Source: ").Append(Source).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

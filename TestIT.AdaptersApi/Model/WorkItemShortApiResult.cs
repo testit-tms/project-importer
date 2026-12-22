@@ -76,9 +76,8 @@ namespace TestIT.AdaptersApi.Model
         /// <param name="sourceType">Work Item priority level (required).</param>
         /// <param name="isDeleted">Flag determining whether Work Item is deleted (required).</param>
         /// <param name="tagNames">Array of tag names of Work Item.</param>
-        /// <param name="iterations">Set of iterations related to Work Item (required).</param>
         /// <param name="links">Set of links related to Work Item (required).</param>
-        public WorkItemShortApiResult(Guid id = default, string name = default, string entityTypeName = default, Guid projectId = default, Guid sectionId = default, string sectionName = default, bool isAutomated = default, long globalId = default, long duration = default, Dictionary<string, Object> attributes = default, WorkItemStates state = default, WorkItemPriorityModel priority = default, WorkItemSourceTypeModel sourceType = default, bool isDeleted = default, List<string> tagNames = default, List<IterationApiResult> iterations = default, List<LinkShortApiResult> links = default)
+        public WorkItemShortApiResult(Guid id = default, string name = default, string entityTypeName = default, Guid projectId = default, Guid sectionId = default, string sectionName = default, bool isAutomated = default, long globalId = default, long duration = default, Dictionary<string, Object> attributes = default, WorkItemStates state = default, WorkItemPriorityModel priority = default, WorkItemSourceTypeModel sourceType = default, bool isDeleted = default, List<string> tagNames = default, List<LinkShortApiResult> links = default)
         {
             this.Id = id;
             // to ensure "name" is required (not null)
@@ -108,12 +107,6 @@ namespace TestIT.AdaptersApi.Model
             this.Priority = priority;
             this.SourceType = sourceType;
             this.IsDeleted = isDeleted;
-            // to ensure "iterations" is required (not null)
-            if (iterations == null)
-            {
-                throw new ArgumentNullException("iterations is a required property for WorkItemShortApiResult and cannot be null");
-            }
-            this.Iterations = iterations;
             // to ensure "links" is required (not null)
             if (links == null)
             {
@@ -218,13 +211,6 @@ namespace TestIT.AdaptersApi.Model
         public List<string> TagNames { get; set; }
 
         /// <summary>
-        /// Set of iterations related to Work Item
-        /// </summary>
-        /// <value>Set of iterations related to Work Item</value>
-        [DataMember(Name = "iterations", IsRequired = true, EmitDefaultValue = true)]
-        public List<IterationApiResult> Iterations { get; set; }
-
-        /// <summary>
         /// Set of links related to Work Item
         /// </summary>
         /// <value>Set of links related to Work Item</value>
@@ -254,7 +240,6 @@ namespace TestIT.AdaptersApi.Model
             sb.Append("  SourceType: ").Append(SourceType).Append("\n");
             sb.Append("  IsDeleted: ").Append(IsDeleted).Append("\n");
             sb.Append("  TagNames: ").Append(TagNames).Append("\n");
-            sb.Append("  Iterations: ").Append(Iterations).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

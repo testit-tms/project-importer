@@ -50,6 +50,50 @@ namespace TestIT.AdaptersApi.Api
         /// <returns>ApiResponse of WorkItemApiResult</returns>
         ApiResponse<WorkItemApiResult> AdaptersWorkItemsIdGetWithHttpInfo(string id, Guid? versionId = default, int? versionNumber = default);
         /// <summary>
+        /// Get test results history of work item
+        /// </summary>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="from">Take results from this date (optional)</param>
+        /// <param name="to">Take results until this date (optional)</param>
+        /// <param name="configurationIds">Identifiers of test result configurations (optional)</param>
+        /// <param name="testPlanId">Identifier of test plan which contains test results (optional)</param>
+        /// <param name="userIds">Identifiers of users who set test results (optional)</param>
+        /// <param name="statusCodes">List of status codes of test results (optional)</param>
+        /// <param name="automated">If result must consist of only manual/automated test results (optional)</param>
+        /// <param name="testRunId">Identifier of test run which contains test results (optional)</param>
+        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
+        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
+        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
+        /// <param name="searchField">Property name for searching (optional)</param>
+        /// <param name="searchValue">Value for searching (optional)</param>
+        /// <returns>List&lt;TestResultHistoryReportApiResult&gt;</returns>
+        List<TestResultHistoryReportApiResult> AdaptersWorkItemsIdTestResultsHistoryGet(Guid id, DateTime? from = default, DateTime? to = default, List<Guid> configurationIds = default, Guid? testPlanId = default, List<Guid> userIds = default, List<string> statusCodes = default, bool? automated = default, Guid? testRunId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default);
+
+        /// <summary>
+        /// Get test results history of work item
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="from">Take results from this date (optional)</param>
+        /// <param name="to">Take results until this date (optional)</param>
+        /// <param name="configurationIds">Identifiers of test result configurations (optional)</param>
+        /// <param name="testPlanId">Identifier of test plan which contains test results (optional)</param>
+        /// <param name="userIds">Identifiers of users who set test results (optional)</param>
+        /// <param name="statusCodes">List of status codes of test results (optional)</param>
+        /// <param name="automated">If result must consist of only manual/automated test results (optional)</param>
+        /// <param name="testRunId">Identifier of test run which contains test results (optional)</param>
+        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
+        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
+        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
+        /// <param name="searchField">Property name for searching (optional)</param>
+        /// <param name="searchValue">Value for searching (optional)</param>
+        /// <returns>ApiResponse of List&lt;TestResultHistoryReportApiResult&gt;</returns>
+        ApiResponse<List<TestResultHistoryReportApiResult>> AdaptersWorkItemsIdTestResultsHistoryGetWithHttpInfo(Guid id, DateTime? from = default, DateTime? to = default, List<Guid> configurationIds = default, Guid? testPlanId = default, List<Guid> userIds = default, List<string> statusCodes = default, bool? automated = default, Guid? testRunId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default);
+        /// <summary>
         /// Creates work item
         /// </summary>
         /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -67,6 +111,24 @@ namespace TestIT.AdaptersApi.Api
         /// <param name="createWorkItemApiModel"> (optional)</param>
         /// <returns>ApiResponse of WorkItemApiResult</returns>
         ApiResponse<WorkItemApiResult> AdaptersWorkItemsPostWithHttpInfo(CreateWorkItemApiModel createWorkItemApiModel = default);
+        /// <summary>
+        /// Updates work item
+        /// </summary>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateWorkItemApiModel"> (optional)</param>
+        /// <returns></returns>
+        void AdaptersWorkItemsPut(UpdateWorkItemApiModel updateWorkItemApiModel = default);
+
+        /// <summary>
+        /// Updates work item
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateWorkItemApiModel"> (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        ApiResponse<Object> AdaptersWorkItemsPutWithHttpInfo(UpdateWorkItemApiModel updateWorkItemApiModel = default);
         /// <summary>
         /// Search for work items
         /// </summary>
@@ -132,6 +194,55 @@ namespace TestIT.AdaptersApi.Api
         /// <returns>Task of ApiResponse (WorkItemApiResult)</returns>
         System.Threading.Tasks.Task<ApiResponse<WorkItemApiResult>> AdaptersWorkItemsIdGetWithHttpInfoAsync(string id, Guid? versionId = default, int? versionNumber = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Get test results history of work item
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="from">Take results from this date (optional)</param>
+        /// <param name="to">Take results until this date (optional)</param>
+        /// <param name="configurationIds">Identifiers of test result configurations (optional)</param>
+        /// <param name="testPlanId">Identifier of test plan which contains test results (optional)</param>
+        /// <param name="userIds">Identifiers of users who set test results (optional)</param>
+        /// <param name="statusCodes">List of status codes of test results (optional)</param>
+        /// <param name="automated">If result must consist of only manual/automated test results (optional)</param>
+        /// <param name="testRunId">Identifier of test run which contains test results (optional)</param>
+        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
+        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
+        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
+        /// <param name="searchField">Property name for searching (optional)</param>
+        /// <param name="searchValue">Value for searching (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;TestResultHistoryReportApiResult&gt;</returns>
+        System.Threading.Tasks.Task<List<TestResultHistoryReportApiResult>> AdaptersWorkItemsIdTestResultsHistoryGetAsync(Guid id, DateTime? from = default, DateTime? to = default, List<Guid> configurationIds = default, Guid? testPlanId = default, List<Guid> userIds = default, List<string> statusCodes = default, bool? automated = default, Guid? testRunId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get test results history of work item
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="from">Take results from this date (optional)</param>
+        /// <param name="to">Take results until this date (optional)</param>
+        /// <param name="configurationIds">Identifiers of test result configurations (optional)</param>
+        /// <param name="testPlanId">Identifier of test plan which contains test results (optional)</param>
+        /// <param name="userIds">Identifiers of users who set test results (optional)</param>
+        /// <param name="statusCodes">List of status codes of test results (optional)</param>
+        /// <param name="automated">If result must consist of only manual/automated test results (optional)</param>
+        /// <param name="testRunId">Identifier of test run which contains test results (optional)</param>
+        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
+        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
+        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
+        /// <param name="searchField">Property name for searching (optional)</param>
+        /// <param name="searchValue">Value for searching (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;TestResultHistoryReportApiResult&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<TestResultHistoryReportApiResult>>> AdaptersWorkItemsIdTestResultsHistoryGetWithHttpInfoAsync(Guid id, DateTime? from = default, DateTime? to = default, List<Guid> configurationIds = default, Guid? testPlanId = default, List<Guid> userIds = default, List<string> statusCodes = default, bool? automated = default, Guid? testRunId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Creates work item
         /// </summary>
         /// <remarks>
@@ -154,6 +265,29 @@ namespace TestIT.AdaptersApi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorkItemApiResult)</returns>
         System.Threading.Tasks.Task<ApiResponse<WorkItemApiResult>> AdaptersWorkItemsPostWithHttpInfoAsync(CreateWorkItemApiModel createWorkItemApiModel = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Updates work item
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateWorkItemApiModel"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        System.Threading.Tasks.Task AdaptersWorkItemsPutAsync(UpdateWorkItemApiModel updateWorkItemApiModel = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Updates work item
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateWorkItemApiModel"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> AdaptersWorkItemsPutWithHttpInfoAsync(UpdateWorkItemApiModel updateWorkItemApiModel = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Search for work items
         /// </summary>
@@ -459,11 +593,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -541,11 +675,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -555,6 +689,291 @@ namespace TestIT.AdaptersApi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AdaptersWorkItemsIdGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get test results history of work item 
+        /// </summary>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="from">Take results from this date (optional)</param>
+        /// <param name="to">Take results until this date (optional)</param>
+        /// <param name="configurationIds">Identifiers of test result configurations (optional)</param>
+        /// <param name="testPlanId">Identifier of test plan which contains test results (optional)</param>
+        /// <param name="userIds">Identifiers of users who set test results (optional)</param>
+        /// <param name="statusCodes">List of status codes of test results (optional)</param>
+        /// <param name="automated">If result must consist of only manual/automated test results (optional)</param>
+        /// <param name="testRunId">Identifier of test run which contains test results (optional)</param>
+        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
+        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
+        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
+        /// <param name="searchField">Property name for searching (optional)</param>
+        /// <param name="searchValue">Value for searching (optional)</param>
+        /// <returns>List&lt;TestResultHistoryReportApiResult&gt;</returns>
+        public List<TestResultHistoryReportApiResult> AdaptersWorkItemsIdTestResultsHistoryGet(Guid id, DateTime? from = default, DateTime? to = default, List<Guid> configurationIds = default, Guid? testPlanId = default, List<Guid> userIds = default, List<string> statusCodes = default, bool? automated = default, Guid? testRunId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default)
+        {
+            TestIT.AdaptersApi.Client.ApiResponse<List<TestResultHistoryReportApiResult>> localVarResponse = AdaptersWorkItemsIdTestResultsHistoryGetWithHttpInfo(id, from, to, configurationIds, testPlanId, userIds, statusCodes, automated, testRunId, skip, take, orderBy, searchField, searchValue);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get test results history of work item 
+        /// </summary>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="from">Take results from this date (optional)</param>
+        /// <param name="to">Take results until this date (optional)</param>
+        /// <param name="configurationIds">Identifiers of test result configurations (optional)</param>
+        /// <param name="testPlanId">Identifier of test plan which contains test results (optional)</param>
+        /// <param name="userIds">Identifiers of users who set test results (optional)</param>
+        /// <param name="statusCodes">List of status codes of test results (optional)</param>
+        /// <param name="automated">If result must consist of only manual/automated test results (optional)</param>
+        /// <param name="testRunId">Identifier of test run which contains test results (optional)</param>
+        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
+        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
+        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
+        /// <param name="searchField">Property name for searching (optional)</param>
+        /// <param name="searchValue">Value for searching (optional)</param>
+        /// <returns>ApiResponse of List&lt;TestResultHistoryReportApiResult&gt;</returns>
+        public TestIT.AdaptersApi.Client.ApiResponse<List<TestResultHistoryReportApiResult>> AdaptersWorkItemsIdTestResultsHistoryGetWithHttpInfo(Guid id, DateTime? from = default, DateTime? to = default, List<Guid> configurationIds = default, Guid? testPlanId = default, List<Guid> userIds = default, List<string> statusCodes = default, bool? automated = default, Guid? testRunId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default)
+        {
+            TestIT.AdaptersApi.Client.RequestOptions localVarRequestOptions = new TestIT.AdaptersApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = TestIT.AdaptersApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = TestIT.AdaptersApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", TestIT.AdaptersApi.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (from != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "from", from));
+            }
+            if (to != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "to", to));
+            }
+            if (configurationIds != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("multi", "configurationIds", configurationIds));
+            }
+            if (testPlanId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "testPlanId", testPlanId));
+            }
+            if (userIds != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("multi", "userIds", userIds));
+            }
+            if (statusCodes != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("multi", "statusCodes", statusCodes));
+            }
+            if (automated != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "automated", automated));
+            }
+            if (testRunId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "testRunId", testRunId));
+            }
+            if (skip != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "Skip", skip));
+            }
+            if (take != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "Take", take));
+            }
+            if (orderBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "OrderBy", orderBy));
+            }
+            if (searchField != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "SearchField", searchField));
+            }
+            if (searchValue != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "SearchValue", searchValue));
+            }
+
+            // authentication (PrivateToken) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+            // authentication (Cookies) required
+            // cookie parameter support
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
+            {
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<List<TestResultHistoryReportApiResult>>("/adapters/workItems/{id}/testResults/history", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdaptersWorkItemsIdTestResultsHistoryGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get test results history of work item 
+        /// </summary>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="from">Take results from this date (optional)</param>
+        /// <param name="to">Take results until this date (optional)</param>
+        /// <param name="configurationIds">Identifiers of test result configurations (optional)</param>
+        /// <param name="testPlanId">Identifier of test plan which contains test results (optional)</param>
+        /// <param name="userIds">Identifiers of users who set test results (optional)</param>
+        /// <param name="statusCodes">List of status codes of test results (optional)</param>
+        /// <param name="automated">If result must consist of only manual/automated test results (optional)</param>
+        /// <param name="testRunId">Identifier of test run which contains test results (optional)</param>
+        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
+        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
+        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
+        /// <param name="searchField">Property name for searching (optional)</param>
+        /// <param name="searchValue">Value for searching (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;TestResultHistoryReportApiResult&gt;</returns>
+        public async System.Threading.Tasks.Task<List<TestResultHistoryReportApiResult>> AdaptersWorkItemsIdTestResultsHistoryGetAsync(Guid id, DateTime? from = default, DateTime? to = default, List<Guid> configurationIds = default, Guid? testPlanId = default, List<Guid> userIds = default, List<string> statusCodes = default, bool? automated = default, Guid? testRunId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            TestIT.AdaptersApi.Client.ApiResponse<List<TestResultHistoryReportApiResult>> localVarResponse = await AdaptersWorkItemsIdTestResultsHistoryGetWithHttpInfoAsync(id, from, to, configurationIds, testPlanId, userIds, statusCodes, automated, testRunId, skip, take, orderBy, searchField, searchValue, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get test results history of work item 
+        /// </summary>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="from">Take results from this date (optional)</param>
+        /// <param name="to">Take results until this date (optional)</param>
+        /// <param name="configurationIds">Identifiers of test result configurations (optional)</param>
+        /// <param name="testPlanId">Identifier of test plan which contains test results (optional)</param>
+        /// <param name="userIds">Identifiers of users who set test results (optional)</param>
+        /// <param name="statusCodes">List of status codes of test results (optional)</param>
+        /// <param name="automated">If result must consist of only manual/automated test results (optional)</param>
+        /// <param name="testRunId">Identifier of test run which contains test results (optional)</param>
+        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
+        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
+        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
+        /// <param name="searchField">Property name for searching (optional)</param>
+        /// <param name="searchValue">Value for searching (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;TestResultHistoryReportApiResult&gt;)</returns>
+        public async System.Threading.Tasks.Task<TestIT.AdaptersApi.Client.ApiResponse<List<TestResultHistoryReportApiResult>>> AdaptersWorkItemsIdTestResultsHistoryGetWithHttpInfoAsync(Guid id, DateTime? from = default, DateTime? to = default, List<Guid> configurationIds = default, Guid? testPlanId = default, List<Guid> userIds = default, List<string> statusCodes = default, bool? automated = default, Guid? testRunId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            TestIT.AdaptersApi.Client.RequestOptions localVarRequestOptions = new TestIT.AdaptersApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = TestIT.AdaptersApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = TestIT.AdaptersApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", TestIT.AdaptersApi.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (from != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "from", from));
+            }
+            if (to != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "to", to));
+            }
+            if (configurationIds != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("multi", "configurationIds", configurationIds));
+            }
+            if (testPlanId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "testPlanId", testPlanId));
+            }
+            if (userIds != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("multi", "userIds", userIds));
+            }
+            if (statusCodes != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("multi", "statusCodes", statusCodes));
+            }
+            if (automated != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "automated", automated));
+            }
+            if (testRunId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "testRunId", testRunId));
+            }
+            if (skip != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "Skip", skip));
+            }
+            if (take != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "Take", take));
+            }
+            if (orderBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "OrderBy", orderBy));
+            }
+            if (searchField != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "SearchField", searchField));
+            }
+            if (searchValue != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "SearchValue", searchValue));
+            }
+
+            // authentication (PrivateToken) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+            // authentication (Cookies) required
+            // cookie parameter support
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
+            {
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<List<TestResultHistoryReportApiResult>>("/adapters/workItems/{id}/testResults/history", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdaptersWorkItemsIdTestResultsHistoryGet", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -605,11 +1024,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -672,11 +1091,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -686,6 +1105,135 @@ namespace TestIT.AdaptersApi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AdaptersWorkItemsPost", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Updates work item 
+        /// </summary>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateWorkItemApiModel"> (optional)</param>
+        /// <returns></returns>
+        public void AdaptersWorkItemsPut(UpdateWorkItemApiModel updateWorkItemApiModel = default)
+        {
+            AdaptersWorkItemsPutWithHttpInfo(updateWorkItemApiModel);
+        }
+
+        /// <summary>
+        /// Updates work item 
+        /// </summary>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateWorkItemApiModel"> (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        public TestIT.AdaptersApi.Client.ApiResponse<Object> AdaptersWorkItemsPutWithHttpInfo(UpdateWorkItemApiModel updateWorkItemApiModel = default)
+        {
+            TestIT.AdaptersApi.Client.RequestOptions localVarRequestOptions = new TestIT.AdaptersApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = TestIT.AdaptersApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = TestIT.AdaptersApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = updateWorkItemApiModel;
+
+            // authentication (PrivateToken) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+            // authentication (Cookies) required
+            // cookie parameter support
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
+            {
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<Object>("/adapters/workItems", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdaptersWorkItemsPut", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Updates work item 
+        /// </summary>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateWorkItemApiModel"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        public async System.Threading.Tasks.Task AdaptersWorkItemsPutAsync(UpdateWorkItemApiModel updateWorkItemApiModel = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            await AdaptersWorkItemsPutWithHttpInfoAsync(updateWorkItemApiModel, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Updates work item 
+        /// </summary>
+        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateWorkItemApiModel"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        public async System.Threading.Tasks.Task<TestIT.AdaptersApi.Client.ApiResponse<Object>> AdaptersWorkItemsPutWithHttpInfoAsync(UpdateWorkItemApiModel updateWorkItemApiModel = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            TestIT.AdaptersApi.Client.RequestOptions localVarRequestOptions = new TestIT.AdaptersApi.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = TestIT.AdaptersApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = TestIT.AdaptersApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = updateWorkItemApiModel;
+
+            // authentication (PrivateToken) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+            // authentication (Cookies) required
+            // cookie parameter support
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
+            {
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PutAsync<Object>("/adapters/workItems", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdaptersWorkItemsPut", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -766,11 +1314,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -863,11 +1411,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request

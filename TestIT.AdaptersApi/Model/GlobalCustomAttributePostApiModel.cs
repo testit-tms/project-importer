@@ -50,7 +50,7 @@ namespace TestIT.AdaptersApi.Model
         /// <param name="name">Name of attribute (required).</param>
         /// <param name="isEnabled">Indicates whether the attribute is available.</param>
         /// <param name="isRequired">Indicates whether the attribute value is mandatory to specify.</param>
-        /// <param name="options">Collection of attribute options   Available for attributes of type &#x60;options&#x60; and &#x60;multiple options&#x60; only.</param>
+        /// <param name="options">Collection of attribute options      Available for attributes of type &#x60;options&#x60; and &#x60;multiple options&#x60; only.</param>
         /// <param name="type">Type of attribute (required).</param>
         public GlobalCustomAttributePostApiModel(string name = default, bool? isEnabled = default, bool? isRequired = default, List<CustomAttributeOptionPostApiModel> options = default, CustomAttributeType type = default)
         {
@@ -88,9 +88,9 @@ namespace TestIT.AdaptersApi.Model
         public bool? IsRequired { get; set; }
 
         /// <summary>
-        /// Collection of attribute options   Available for attributes of type &#x60;options&#x60; and &#x60;multiple options&#x60; only
+        /// Collection of attribute options      Available for attributes of type &#x60;options&#x60; and &#x60;multiple options&#x60; only
         /// </summary>
-        /// <value>Collection of attribute options   Available for attributes of type &#x60;options&#x60; and &#x60;multiple options&#x60; only</value>
+        /// <value>Collection of attribute options      Available for attributes of type &#x60;options&#x60; and &#x60;multiple options&#x60; only</value>
         [DataMember(Name = "options", EmitDefaultValue = true)]
         public List<CustomAttributeOptionPostApiModel> Options { get; set; }
 

@@ -49,7 +49,7 @@ namespace TestIT.AdaptersApi.Model
         /// </summary>
         /// <param name="id">Unique ID of the attribute (required).</param>
         /// <param name="code">Optional code identifier for the attribute.</param>
-        /// <param name="options">Collection of the attribute options   Available for attributes of type &#x60;options&#x60; and &#x60;multiple options&#x60; only (required).</param>
+        /// <param name="options">Collection of the attribute options      Available for attributes of type &#x60;options&#x60; and &#x60;multiple options&#x60; only (required).</param>
         /// <param name="type">Type of the attribute (required).</param>
         /// <param name="isDeleted">Indicates if the attribute is deleted (required).</param>
         /// <param name="name">Name of the attribute (required).</param>
@@ -58,7 +58,7 @@ namespace TestIT.AdaptersApi.Model
         /// <param name="isGlobal">Indicates if the attribute is available across all projects (required).</param>
         /// <param name="isReadOnly">Indicates if the attribute is read-only (required).</param>
         /// <param name="isSystem">Indicates if the attribute is system (required).</param>
-        /// <param name="targets">Collection of the attribute targets   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans) (required).</param>
+        /// <param name="targets">Collection of the attribute targets      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans) (required).</param>
         public CustomAttributeApiResult(Guid id = default, string code = default, List<CustomAttributeOptionApiResult> options = default, CustomAttributeType type = default, bool isDeleted = default, string name = default, bool isEnabled = default, bool isRequired = default, bool isGlobal = default, bool isReadOnly = default, bool isSystem = default, List<string> targets = default)
         {
             this.Id = id;
@@ -105,9 +105,9 @@ namespace TestIT.AdaptersApi.Model
         public string Code { get; set; }
 
         /// <summary>
-        /// Collection of the attribute options   Available for attributes of type &#x60;options&#x60; and &#x60;multiple options&#x60; only
+        /// Collection of the attribute options      Available for attributes of type &#x60;options&#x60; and &#x60;multiple options&#x60; only
         /// </summary>
-        /// <value>Collection of the attribute options   Available for attributes of type &#x60;options&#x60; and &#x60;multiple options&#x60; only</value>
+        /// <value>Collection of the attribute options      Available for attributes of type &#x60;options&#x60; and &#x60;multiple options&#x60; only</value>
         [DataMember(Name = "options", IsRequired = true, EmitDefaultValue = true)]
         public List<CustomAttributeOptionApiResult> Options { get; set; }
 
@@ -161,9 +161,9 @@ namespace TestIT.AdaptersApi.Model
         public bool IsSystem { get; set; }
 
         /// <summary>
-        /// Collection of the attribute targets   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
+        /// Collection of the attribute targets      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
         /// </summary>
-        /// <value>Collection of the attribute targets   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)</value>
+        /// <value>Collection of the attribute targets      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)</value>
         [DataMember(Name = "targets", IsRequired = true, EmitDefaultValue = true)]
         public List<string> Targets { get; set; }
 

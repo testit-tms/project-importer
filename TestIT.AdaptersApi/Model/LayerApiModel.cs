@@ -47,7 +47,7 @@ namespace TestIT.AdaptersApi.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="LayerApiModel" /> class.
         /// </summary>
-        /// <param name="name">Name of the test pyramid layer.              Available layers:              * Unit * Component * API * UI * E2E * Contract (required).</param>
+        /// <param name="name">Name of the test pyramid layer.                Available layers:                * Unit  * Component  * API  * UI  * E2E  * Contract (required).</param>
         /// <param name="source">Source of the test pyramid layer. (required).</param>
         public LayerApiModel(string name = default, LayerSource source = default)
         {
@@ -61,9 +61,9 @@ namespace TestIT.AdaptersApi.Model
         }
 
         /// <summary>
-        /// Name of the test pyramid layer.              Available layers:              * Unit * Component * API * UI * E2E * Contract
+        /// Name of the test pyramid layer.                Available layers:                * Unit  * Component  * API  * UI  * E2E  * Contract
         /// </summary>
-        /// <value>Name of the test pyramid layer.              Available layers:              * Unit * Component * API * UI * E2E * Contract</value>
+        /// <value>Name of the test pyramid layer.                Available layers:                * Unit  * Component  * API  * UI  * E2E  * Contract</value>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
         public string Name { get; set; }
 

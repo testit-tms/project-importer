@@ -27,38 +27,45 @@ using OpenAPIDateConverter = TestIT.AdaptersApi.Client.OpenAPIDateConverter;
 namespace TestIT.AdaptersApi.Model
 {
     /// <summary>
-    /// IterationApiResult
+    /// TestPlanGroupByStatus
     /// </summary>
-    [DataContract(Name = "IterationApiResult")]
-    public partial class IterationApiResult : IValidatableObject
+    [DataContract(Name = "TestPlanGroupByStatus")]
+    public partial class TestPlanGroupByStatus : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="IterationApiResult" /> class.
+        /// Initializes a new instance of the <see cref="TestPlanGroupByStatus" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected IterationApiResult() { }
+        protected TestPlanGroupByStatus() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="IterationApiResult" /> class.
+        /// Initializes a new instance of the <see cref="TestPlanGroupByStatus" /> class.
         /// </summary>
-        /// <param name="id">id (required).</param>
-        /// <param name="parameters">parameters.</param>
-        public IterationApiResult(Guid id = default, List<ParameterShortApiResult> parameters = default)
+        /// <param name="status">Name of the test point status (required).</param>
+        /// <param name="value">Number of test points with the status (required).</param>
+        public TestPlanGroupByStatus(string status = default, long value = default)
         {
-            this.Id = id;
-            this.Parameters = parameters;
+            // to ensure "status" is required (not null)
+            if (status == null)
+            {
+                throw new ArgumentNullException("status is a required property for TestPlanGroupByStatus and cannot be null");
+            }
+            this.Status = status;
+            this.Value = value;
         }
 
         /// <summary>
-        /// Gets or Sets Id
+        /// Name of the test point status
         /// </summary>
-        [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public Guid Id { get; set; }
+        /// <value>Name of the test point status</value>
+        [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
+        public string Status { get; set; }
 
         /// <summary>
-        /// Gets or Sets Parameters
+        /// Number of test points with the status
         /// </summary>
-        [DataMember(Name = "parameters", EmitDefaultValue = true)]
-        public List<ParameterShortApiResult> Parameters { get; set; }
+        /// <value>Number of test points with the status</value>
+        [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
+        public long Value { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -67,9 +74,9 @@ namespace TestIT.AdaptersApi.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class IterationApiResult {\n");
-            sb.Append("  Id: ").Append(Id).Append("\n");
-            sb.Append("  Parameters: ").Append(Parameters).Append("\n");
+            sb.Append("class TestPlanGroupByStatus {\n");
+            sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("  Value: ").Append(Value).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

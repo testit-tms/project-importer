@@ -64,76 +64,6 @@ namespace TestIT.AdaptersApi.Api
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> AdaptersAutoTestsBulkPutWithHttpInfo(List<AutoTestUpdateApiModel> autoTestUpdateApiModel = default);
         /// <summary>
-        /// 
-        /// </summary>
-        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="projectId">Project internal ID (optional)</param>
-        /// <param name="externalId">Autotest external ID (optional)</param>
-        /// <param name="globalId">Autotest global ID (optional)</param>
-        /// <param name="varNamespace">Namespace in which autotest is located (optional)</param>
-        /// <param name="isNamespaceNull">OBSOLETE: Use &#x60;includeEmptyNamespaces&#x60; instead (optional)</param>
-        /// <param name="includeEmptyNamespaces">If result must contain autotests without namespace (optional)</param>
-        /// <param name="className">Name of class in which autotest is located (optional)</param>
-        /// <param name="isClassnameNull">OBSOLETE: Use &#x60;includeEmptyClassNames&#x60; instead (optional)</param>
-        /// <param name="includeEmptyClassNames">If result must contain autotests without class (optional)</param>
-        /// <param name="isDeleted">OBSOLETE: Use &#x60;deleted&#x60; instead (optional)</param>
-        /// <param name="deleted">Is autotest deleted (optional)</param>
-        /// <param name="labels">Include only autotests with provided labels (optional)</param>
-        /// <param name="stabilityMinimal">OBSOLETE: Use &#x60;minStability&#x60; instead (optional)</param>
-        /// <param name="minStability">Minimum stability value of autotest (optional)</param>
-        /// <param name="stabilityMaximal">OBSOLETE: Use &#x60;maxStability&#x60; instead (optional)</param>
-        /// <param name="maxStability">Maximum stability value of autotest (optional)</param>
-        /// <param name="isFlaky">OBSOLETE: Use &#x60;flaky&#x60; instead (optional)</param>
-        /// <param name="flaky">Is autotest marked as \&quot;Flaky\&quot; (optional)</param>
-        /// <param name="includeSteps">If result must also include autotest steps (optional)</param>
-        /// <param name="includeLabels">If result must also include autotest labels (optional)</param>
-        /// <param name="externalKey">External key of autotest (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <returns>List&lt;AutoTestModel&gt;</returns>
-        [Obsolete]
-        List<AutoTestModel> AdaptersAutoTestsGet(Guid? projectId = default, string externalId = default, long? globalId = default, string varNamespace = default, bool? isNamespaceNull = default, bool? includeEmptyNamespaces = default, string className = default, bool? isClassnameNull = default, bool? includeEmptyClassNames = default, bool? isDeleted = default, bool? deleted = default, List<string> labels = default, int? stabilityMinimal = default, int? minStability = default, int? stabilityMaximal = default, int? maxStability = default, bool? isFlaky = default, bool? flaky = default, bool? includeSteps = default, bool? includeLabels = default, string externalKey = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// 
-        /// </remarks>
-        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="projectId">Project internal ID (optional)</param>
-        /// <param name="externalId">Autotest external ID (optional)</param>
-        /// <param name="globalId">Autotest global ID (optional)</param>
-        /// <param name="varNamespace">Namespace in which autotest is located (optional)</param>
-        /// <param name="isNamespaceNull">OBSOLETE: Use &#x60;includeEmptyNamespaces&#x60; instead (optional)</param>
-        /// <param name="includeEmptyNamespaces">If result must contain autotests without namespace (optional)</param>
-        /// <param name="className">Name of class in which autotest is located (optional)</param>
-        /// <param name="isClassnameNull">OBSOLETE: Use &#x60;includeEmptyClassNames&#x60; instead (optional)</param>
-        /// <param name="includeEmptyClassNames">If result must contain autotests without class (optional)</param>
-        /// <param name="isDeleted">OBSOLETE: Use &#x60;deleted&#x60; instead (optional)</param>
-        /// <param name="deleted">Is autotest deleted (optional)</param>
-        /// <param name="labels">Include only autotests with provided labels (optional)</param>
-        /// <param name="stabilityMinimal">OBSOLETE: Use &#x60;minStability&#x60; instead (optional)</param>
-        /// <param name="minStability">Minimum stability value of autotest (optional)</param>
-        /// <param name="stabilityMaximal">OBSOLETE: Use &#x60;maxStability&#x60; instead (optional)</param>
-        /// <param name="maxStability">Maximum stability value of autotest (optional)</param>
-        /// <param name="isFlaky">OBSOLETE: Use &#x60;flaky&#x60; instead (optional)</param>
-        /// <param name="flaky">Is autotest marked as \&quot;Flaky\&quot; (optional)</param>
-        /// <param name="includeSteps">If result must also include autotest steps (optional)</param>
-        /// <param name="includeLabels">If result must also include autotest labels (optional)</param>
-        /// <param name="externalKey">External key of autotest (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <returns>ApiResponse of List&lt;AutoTestModel&gt;</returns>
-        [Obsolete]
-        ApiResponse<List<AutoTestModel>> AdaptersAutoTestsGetWithHttpInfo(Guid? projectId = default, string externalId = default, long? globalId = default, string varNamespace = default, bool? isNamespaceNull = default, bool? includeEmptyNamespaces = default, string className = default, bool? isClassnameNull = default, bool? includeEmptyClassNames = default, bool? isDeleted = default, bool? deleted = default, List<string> labels = default, int? stabilityMinimal = default, int? minStability = default, int? stabilityMaximal = default, int? maxStability = default, bool? isFlaky = default, bool? flaky = default, bool? includeSteps = default, bool? includeLabels = default, string externalKey = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default);
-        /// <summary>
         /// Get autotest by internal or global ID
         /// </summary>
         /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -355,81 +285,6 @@ namespace TestIT.AdaptersApi.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> AdaptersAutoTestsBulkPutWithHttpInfoAsync(List<AutoTestUpdateApiModel> autoTestUpdateApiModel = default, System.Threading.CancellationToken cancellationToken = default);
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// 
-        /// </remarks>
-        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="projectId">Project internal ID (optional)</param>
-        /// <param name="externalId">Autotest external ID (optional)</param>
-        /// <param name="globalId">Autotest global ID (optional)</param>
-        /// <param name="varNamespace">Namespace in which autotest is located (optional)</param>
-        /// <param name="isNamespaceNull">OBSOLETE: Use &#x60;includeEmptyNamespaces&#x60; instead (optional)</param>
-        /// <param name="includeEmptyNamespaces">If result must contain autotests without namespace (optional)</param>
-        /// <param name="className">Name of class in which autotest is located (optional)</param>
-        /// <param name="isClassnameNull">OBSOLETE: Use &#x60;includeEmptyClassNames&#x60; instead (optional)</param>
-        /// <param name="includeEmptyClassNames">If result must contain autotests without class (optional)</param>
-        /// <param name="isDeleted">OBSOLETE: Use &#x60;deleted&#x60; instead (optional)</param>
-        /// <param name="deleted">Is autotest deleted (optional)</param>
-        /// <param name="labels">Include only autotests with provided labels (optional)</param>
-        /// <param name="stabilityMinimal">OBSOLETE: Use &#x60;minStability&#x60; instead (optional)</param>
-        /// <param name="minStability">Minimum stability value of autotest (optional)</param>
-        /// <param name="stabilityMaximal">OBSOLETE: Use &#x60;maxStability&#x60; instead (optional)</param>
-        /// <param name="maxStability">Maximum stability value of autotest (optional)</param>
-        /// <param name="isFlaky">OBSOLETE: Use &#x60;flaky&#x60; instead (optional)</param>
-        /// <param name="flaky">Is autotest marked as \&quot;Flaky\&quot; (optional)</param>
-        /// <param name="includeSteps">If result must also include autotest steps (optional)</param>
-        /// <param name="includeLabels">If result must also include autotest labels (optional)</param>
-        /// <param name="externalKey">External key of autotest (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of List&lt;AutoTestModel&gt;</returns>
-        [Obsolete]
-        System.Threading.Tasks.Task<List<AutoTestModel>> AdaptersAutoTestsGetAsync(Guid? projectId = default, string externalId = default, long? globalId = default, string varNamespace = default, bool? isNamespaceNull = default, bool? includeEmptyNamespaces = default, string className = default, bool? isClassnameNull = default, bool? includeEmptyClassNames = default, bool? isDeleted = default, bool? deleted = default, List<string> labels = default, int? stabilityMinimal = default, int? minStability = default, int? stabilityMaximal = default, int? maxStability = default, bool? isFlaky = default, bool? flaky = default, bool? includeSteps = default, bool? includeLabels = default, string externalKey = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// 
-        /// </remarks>
-        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="projectId">Project internal ID (optional)</param>
-        /// <param name="externalId">Autotest external ID (optional)</param>
-        /// <param name="globalId">Autotest global ID (optional)</param>
-        /// <param name="varNamespace">Namespace in which autotest is located (optional)</param>
-        /// <param name="isNamespaceNull">OBSOLETE: Use &#x60;includeEmptyNamespaces&#x60; instead (optional)</param>
-        /// <param name="includeEmptyNamespaces">If result must contain autotests without namespace (optional)</param>
-        /// <param name="className">Name of class in which autotest is located (optional)</param>
-        /// <param name="isClassnameNull">OBSOLETE: Use &#x60;includeEmptyClassNames&#x60; instead (optional)</param>
-        /// <param name="includeEmptyClassNames">If result must contain autotests without class (optional)</param>
-        /// <param name="isDeleted">OBSOLETE: Use &#x60;deleted&#x60; instead (optional)</param>
-        /// <param name="deleted">Is autotest deleted (optional)</param>
-        /// <param name="labels">Include only autotests with provided labels (optional)</param>
-        /// <param name="stabilityMinimal">OBSOLETE: Use &#x60;minStability&#x60; instead (optional)</param>
-        /// <param name="minStability">Minimum stability value of autotest (optional)</param>
-        /// <param name="stabilityMaximal">OBSOLETE: Use &#x60;maxStability&#x60; instead (optional)</param>
-        /// <param name="maxStability">Maximum stability value of autotest (optional)</param>
-        /// <param name="isFlaky">OBSOLETE: Use &#x60;flaky&#x60; instead (optional)</param>
-        /// <param name="flaky">Is autotest marked as \&quot;Flaky\&quot; (optional)</param>
-        /// <param name="includeSteps">If result must also include autotest steps (optional)</param>
-        /// <param name="includeLabels">If result must also include autotest labels (optional)</param>
-        /// <param name="externalKey">External key of autotest (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (List&lt;AutoTestModel&gt;)</returns>
-        [Obsolete]
-        System.Threading.Tasks.Task<ApiResponse<List<AutoTestModel>>> AdaptersAutoTestsGetWithHttpInfoAsync(Guid? projectId = default, string externalId = default, long? globalId = default, string varNamespace = default, bool? isNamespaceNull = default, bool? includeEmptyNamespaces = default, string className = default, bool? isClassnameNull = default, bool? includeEmptyClassNames = default, bool? isDeleted = default, bool? deleted = default, List<string> labels = default, int? stabilityMinimal = default, int? minStability = default, int? stabilityMaximal = default, int? maxStability = default, bool? isFlaky = default, bool? flaky = default, bool? includeSteps = default, bool? includeLabels = default, string externalKey = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get autotest by internal or global ID
         /// </summary>
@@ -891,11 +746,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -958,11 +813,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -1021,11 +876,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -1087,11 +942,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -1101,445 +956,6 @@ namespace TestIT.AdaptersApi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AdaptersAutoTestsBulkPut", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        ///  
-        /// </summary>
-        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="projectId">Project internal ID (optional)</param>
-        /// <param name="externalId">Autotest external ID (optional)</param>
-        /// <param name="globalId">Autotest global ID (optional)</param>
-        /// <param name="varNamespace">Namespace in which autotest is located (optional)</param>
-        /// <param name="isNamespaceNull">OBSOLETE: Use &#x60;includeEmptyNamespaces&#x60; instead (optional)</param>
-        /// <param name="includeEmptyNamespaces">If result must contain autotests without namespace (optional)</param>
-        /// <param name="className">Name of class in which autotest is located (optional)</param>
-        /// <param name="isClassnameNull">OBSOLETE: Use &#x60;includeEmptyClassNames&#x60; instead (optional)</param>
-        /// <param name="includeEmptyClassNames">If result must contain autotests without class (optional)</param>
-        /// <param name="isDeleted">OBSOLETE: Use &#x60;deleted&#x60; instead (optional)</param>
-        /// <param name="deleted">Is autotest deleted (optional)</param>
-        /// <param name="labels">Include only autotests with provided labels (optional)</param>
-        /// <param name="stabilityMinimal">OBSOLETE: Use &#x60;minStability&#x60; instead (optional)</param>
-        /// <param name="minStability">Minimum stability value of autotest (optional)</param>
-        /// <param name="stabilityMaximal">OBSOLETE: Use &#x60;maxStability&#x60; instead (optional)</param>
-        /// <param name="maxStability">Maximum stability value of autotest (optional)</param>
-        /// <param name="isFlaky">OBSOLETE: Use &#x60;flaky&#x60; instead (optional)</param>
-        /// <param name="flaky">Is autotest marked as \&quot;Flaky\&quot; (optional)</param>
-        /// <param name="includeSteps">If result must also include autotest steps (optional)</param>
-        /// <param name="includeLabels">If result must also include autotest labels (optional)</param>
-        /// <param name="externalKey">External key of autotest (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <returns>List&lt;AutoTestModel&gt;</returns>
-        [Obsolete]
-        public List<AutoTestModel> AdaptersAutoTestsGet(Guid? projectId = default, string externalId = default, long? globalId = default, string varNamespace = default, bool? isNamespaceNull = default, bool? includeEmptyNamespaces = default, string className = default, bool? isClassnameNull = default, bool? includeEmptyClassNames = default, bool? isDeleted = default, bool? deleted = default, List<string> labels = default, int? stabilityMinimal = default, int? minStability = default, int? stabilityMaximal = default, int? maxStability = default, bool? isFlaky = default, bool? flaky = default, bool? includeSteps = default, bool? includeLabels = default, string externalKey = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default)
-        {
-            TestIT.AdaptersApi.Client.ApiResponse<List<AutoTestModel>> localVarResponse = AdaptersAutoTestsGetWithHttpInfo(projectId, externalId, globalId, varNamespace, isNamespaceNull, includeEmptyNamespaces, className, isClassnameNull, includeEmptyClassNames, isDeleted, deleted, labels, stabilityMinimal, minStability, stabilityMaximal, maxStability, isFlaky, flaky, includeSteps, includeLabels, externalKey, skip, take, orderBy, searchField, searchValue);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        ///  
-        /// </summary>
-        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="projectId">Project internal ID (optional)</param>
-        /// <param name="externalId">Autotest external ID (optional)</param>
-        /// <param name="globalId">Autotest global ID (optional)</param>
-        /// <param name="varNamespace">Namespace in which autotest is located (optional)</param>
-        /// <param name="isNamespaceNull">OBSOLETE: Use &#x60;includeEmptyNamespaces&#x60; instead (optional)</param>
-        /// <param name="includeEmptyNamespaces">If result must contain autotests without namespace (optional)</param>
-        /// <param name="className">Name of class in which autotest is located (optional)</param>
-        /// <param name="isClassnameNull">OBSOLETE: Use &#x60;includeEmptyClassNames&#x60; instead (optional)</param>
-        /// <param name="includeEmptyClassNames">If result must contain autotests without class (optional)</param>
-        /// <param name="isDeleted">OBSOLETE: Use &#x60;deleted&#x60; instead (optional)</param>
-        /// <param name="deleted">Is autotest deleted (optional)</param>
-        /// <param name="labels">Include only autotests with provided labels (optional)</param>
-        /// <param name="stabilityMinimal">OBSOLETE: Use &#x60;minStability&#x60; instead (optional)</param>
-        /// <param name="minStability">Minimum stability value of autotest (optional)</param>
-        /// <param name="stabilityMaximal">OBSOLETE: Use &#x60;maxStability&#x60; instead (optional)</param>
-        /// <param name="maxStability">Maximum stability value of autotest (optional)</param>
-        /// <param name="isFlaky">OBSOLETE: Use &#x60;flaky&#x60; instead (optional)</param>
-        /// <param name="flaky">Is autotest marked as \&quot;Flaky\&quot; (optional)</param>
-        /// <param name="includeSteps">If result must also include autotest steps (optional)</param>
-        /// <param name="includeLabels">If result must also include autotest labels (optional)</param>
-        /// <param name="externalKey">External key of autotest (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <returns>ApiResponse of List&lt;AutoTestModel&gt;</returns>
-        [Obsolete]
-        public TestIT.AdaptersApi.Client.ApiResponse<List<AutoTestModel>> AdaptersAutoTestsGetWithHttpInfo(Guid? projectId = default, string externalId = default, long? globalId = default, string varNamespace = default, bool? isNamespaceNull = default, bool? includeEmptyNamespaces = default, string className = default, bool? isClassnameNull = default, bool? includeEmptyClassNames = default, bool? isDeleted = default, bool? deleted = default, List<string> labels = default, int? stabilityMinimal = default, int? minStability = default, int? stabilityMaximal = default, int? maxStability = default, bool? isFlaky = default, bool? flaky = default, bool? includeSteps = default, bool? includeLabels = default, string externalKey = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default)
-        {
-            TestIT.AdaptersApi.Client.RequestOptions localVarRequestOptions = new TestIT.AdaptersApi.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = TestIT.AdaptersApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = TestIT.AdaptersApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            if (projectId != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "projectId", projectId));
-            }
-            if (externalId != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "externalId", externalId));
-            }
-            if (globalId != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "globalId", globalId));
-            }
-            if (varNamespace != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "namespace", varNamespace));
-            }
-            if (isNamespaceNull != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "isNamespaceNull", isNamespaceNull));
-            }
-            if (includeEmptyNamespaces != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "includeEmptyNamespaces", includeEmptyNamespaces));
-            }
-            if (className != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "className", className));
-            }
-            if (isClassnameNull != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "isClassnameNull", isClassnameNull));
-            }
-            if (includeEmptyClassNames != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "includeEmptyClassNames", includeEmptyClassNames));
-            }
-            if (isDeleted != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "isDeleted", isDeleted));
-            }
-            if (deleted != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "deleted", deleted));
-            }
-            if (labels != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("multi", "labels", labels));
-            }
-            if (stabilityMinimal != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "stabilityMinimal", stabilityMinimal));
-            }
-            if (minStability != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "minStability", minStability));
-            }
-            if (stabilityMaximal != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "stabilityMaximal", stabilityMaximal));
-            }
-            if (maxStability != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "maxStability", maxStability));
-            }
-            if (isFlaky != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "isFlaky", isFlaky));
-            }
-            if (flaky != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "flaky", flaky));
-            }
-            if (includeSteps != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "includeSteps", includeSteps));
-            }
-            if (includeLabels != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "includeLabels", includeLabels));
-            }
-            if (externalKey != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "externalKey", externalKey));
-            }
-            if (skip != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "Skip", skip));
-            }
-            if (take != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "Take", take));
-            }
-            if (orderBy != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "OrderBy", orderBy));
-            }
-            if (searchField != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "SearchField", searchField));
-            }
-            if (searchValue != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "SearchValue", searchValue));
-            }
-
-            // authentication (PrivateToken) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
-            }
-            // authentication (Identity.Application) required
-            // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
-            {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
-            }
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Get<List<AutoTestModel>>("/adapters/autoTests", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("AdaptersAutoTestsGet", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        ///  
-        /// </summary>
-        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="projectId">Project internal ID (optional)</param>
-        /// <param name="externalId">Autotest external ID (optional)</param>
-        /// <param name="globalId">Autotest global ID (optional)</param>
-        /// <param name="varNamespace">Namespace in which autotest is located (optional)</param>
-        /// <param name="isNamespaceNull">OBSOLETE: Use &#x60;includeEmptyNamespaces&#x60; instead (optional)</param>
-        /// <param name="includeEmptyNamespaces">If result must contain autotests without namespace (optional)</param>
-        /// <param name="className">Name of class in which autotest is located (optional)</param>
-        /// <param name="isClassnameNull">OBSOLETE: Use &#x60;includeEmptyClassNames&#x60; instead (optional)</param>
-        /// <param name="includeEmptyClassNames">If result must contain autotests without class (optional)</param>
-        /// <param name="isDeleted">OBSOLETE: Use &#x60;deleted&#x60; instead (optional)</param>
-        /// <param name="deleted">Is autotest deleted (optional)</param>
-        /// <param name="labels">Include only autotests with provided labels (optional)</param>
-        /// <param name="stabilityMinimal">OBSOLETE: Use &#x60;minStability&#x60; instead (optional)</param>
-        /// <param name="minStability">Minimum stability value of autotest (optional)</param>
-        /// <param name="stabilityMaximal">OBSOLETE: Use &#x60;maxStability&#x60; instead (optional)</param>
-        /// <param name="maxStability">Maximum stability value of autotest (optional)</param>
-        /// <param name="isFlaky">OBSOLETE: Use &#x60;flaky&#x60; instead (optional)</param>
-        /// <param name="flaky">Is autotest marked as \&quot;Flaky\&quot; (optional)</param>
-        /// <param name="includeSteps">If result must also include autotest steps (optional)</param>
-        /// <param name="includeLabels">If result must also include autotest labels (optional)</param>
-        /// <param name="externalKey">External key of autotest (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of List&lt;AutoTestModel&gt;</returns>
-        [Obsolete]
-        public async System.Threading.Tasks.Task<List<AutoTestModel>> AdaptersAutoTestsGetAsync(Guid? projectId = default, string externalId = default, long? globalId = default, string varNamespace = default, bool? isNamespaceNull = default, bool? includeEmptyNamespaces = default, string className = default, bool? isClassnameNull = default, bool? includeEmptyClassNames = default, bool? isDeleted = default, bool? deleted = default, List<string> labels = default, int? stabilityMinimal = default, int? minStability = default, int? stabilityMaximal = default, int? maxStability = default, bool? isFlaky = default, bool? flaky = default, bool? includeSteps = default, bool? includeLabels = default, string externalKey = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            TestIT.AdaptersApi.Client.ApiResponse<List<AutoTestModel>> localVarResponse = await AdaptersAutoTestsGetWithHttpInfoAsync(projectId, externalId, globalId, varNamespace, isNamespaceNull, includeEmptyNamespaces, className, isClassnameNull, includeEmptyClassNames, isDeleted, deleted, labels, stabilityMinimal, minStability, stabilityMaximal, maxStability, isFlaky, flaky, includeSteps, includeLabels, externalKey, skip, take, orderBy, searchField, searchValue, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        ///  
-        /// </summary>
-        /// <exception cref="TestIT.AdaptersApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="projectId">Project internal ID (optional)</param>
-        /// <param name="externalId">Autotest external ID (optional)</param>
-        /// <param name="globalId">Autotest global ID (optional)</param>
-        /// <param name="varNamespace">Namespace in which autotest is located (optional)</param>
-        /// <param name="isNamespaceNull">OBSOLETE: Use &#x60;includeEmptyNamespaces&#x60; instead (optional)</param>
-        /// <param name="includeEmptyNamespaces">If result must contain autotests without namespace (optional)</param>
-        /// <param name="className">Name of class in which autotest is located (optional)</param>
-        /// <param name="isClassnameNull">OBSOLETE: Use &#x60;includeEmptyClassNames&#x60; instead (optional)</param>
-        /// <param name="includeEmptyClassNames">If result must contain autotests without class (optional)</param>
-        /// <param name="isDeleted">OBSOLETE: Use &#x60;deleted&#x60; instead (optional)</param>
-        /// <param name="deleted">Is autotest deleted (optional)</param>
-        /// <param name="labels">Include only autotests with provided labels (optional)</param>
-        /// <param name="stabilityMinimal">OBSOLETE: Use &#x60;minStability&#x60; instead (optional)</param>
-        /// <param name="minStability">Minimum stability value of autotest (optional)</param>
-        /// <param name="stabilityMaximal">OBSOLETE: Use &#x60;maxStability&#x60; instead (optional)</param>
-        /// <param name="maxStability">Maximum stability value of autotest (optional)</param>
-        /// <param name="isFlaky">OBSOLETE: Use &#x60;flaky&#x60; instead (optional)</param>
-        /// <param name="flaky">Is autotest marked as \&quot;Flaky\&quot; (optional)</param>
-        /// <param name="includeSteps">If result must also include autotest steps (optional)</param>
-        /// <param name="includeLabels">If result must also include autotest labels (optional)</param>
-        /// <param name="externalKey">External key of autotest (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (List&lt;AutoTestModel&gt;)</returns>
-        [Obsolete]
-        public async System.Threading.Tasks.Task<TestIT.AdaptersApi.Client.ApiResponse<List<AutoTestModel>>> AdaptersAutoTestsGetWithHttpInfoAsync(Guid? projectId = default, string externalId = default, long? globalId = default, string varNamespace = default, bool? isNamespaceNull = default, bool? includeEmptyNamespaces = default, string className = default, bool? isClassnameNull = default, bool? includeEmptyClassNames = default, bool? isDeleted = default, bool? deleted = default, List<string> labels = default, int? stabilityMinimal = default, int? minStability = default, int? stabilityMaximal = default, int? maxStability = default, bool? isFlaky = default, bool? flaky = default, bool? includeSteps = default, bool? includeLabels = default, string externalKey = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-
-            TestIT.AdaptersApi.Client.RequestOptions localVarRequestOptions = new TestIT.AdaptersApi.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = TestIT.AdaptersApi.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = TestIT.AdaptersApi.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            if (projectId != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "projectId", projectId));
-            }
-            if (externalId != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "externalId", externalId));
-            }
-            if (globalId != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "globalId", globalId));
-            }
-            if (varNamespace != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "namespace", varNamespace));
-            }
-            if (isNamespaceNull != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "isNamespaceNull", isNamespaceNull));
-            }
-            if (includeEmptyNamespaces != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "includeEmptyNamespaces", includeEmptyNamespaces));
-            }
-            if (className != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "className", className));
-            }
-            if (isClassnameNull != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "isClassnameNull", isClassnameNull));
-            }
-            if (includeEmptyClassNames != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "includeEmptyClassNames", includeEmptyClassNames));
-            }
-            if (isDeleted != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "isDeleted", isDeleted));
-            }
-            if (deleted != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "deleted", deleted));
-            }
-            if (labels != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("multi", "labels", labels));
-            }
-            if (stabilityMinimal != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "stabilityMinimal", stabilityMinimal));
-            }
-            if (minStability != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "minStability", minStability));
-            }
-            if (stabilityMaximal != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "stabilityMaximal", stabilityMaximal));
-            }
-            if (maxStability != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "maxStability", maxStability));
-            }
-            if (isFlaky != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "isFlaky", isFlaky));
-            }
-            if (flaky != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "flaky", flaky));
-            }
-            if (includeSteps != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "includeSteps", includeSteps));
-            }
-            if (includeLabels != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "includeLabels", includeLabels));
-            }
-            if (externalKey != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "externalKey", externalKey));
-            }
-            if (skip != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "Skip", skip));
-            }
-            if (take != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "Take", take));
-            }
-            if (orderBy != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "OrderBy", orderBy));
-            }
-            if (searchField != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "SearchField", searchField));
-            }
-            if (searchValue != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.AdaptersApi.Client.ClientUtils.ParameterToMultiMap("", "SearchValue", searchValue));
-            }
-
-            // authentication (PrivateToken) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
-            }
-            // authentication (Identity.Application) required
-            // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
-            {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
-            }
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.GetAsync<List<AutoTestModel>>("/adapters/autoTests", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("AdaptersAutoTestsGet", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -1593,11 +1009,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -1663,11 +1079,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -1729,11 +1145,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -1798,11 +1214,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -1870,11 +1286,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -1945,11 +1361,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -2024,11 +1440,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -2106,11 +1522,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -2176,11 +1592,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -2249,11 +1665,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -2313,11 +1729,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -2380,11 +1796,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -2443,11 +1859,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -2509,11 +1925,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -2603,11 +2019,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
@@ -2700,11 +2116,11 @@ namespace TestIT.AdaptersApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
             }
-            // authentication (Identity.Application) required
+            // authentication (Cookies) required
             // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
             {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
+                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
             }
 
             // make the HTTP request
