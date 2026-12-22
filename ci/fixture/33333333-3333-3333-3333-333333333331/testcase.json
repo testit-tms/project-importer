@@ -1,0 +1,57 @@
+{
+  "id": "33333333-3333-3333-3333-333333333331",
+  "name": "Case With Shared Step",
+  "description": "Imports shared step, attributes, tags, link and attachment",
+  "state": "Ready",
+  "priority": "High",
+  "sectionId": "11111111-1111-1111-1111-111111111112",
+  "duration": 120000,
+  "steps": [
+    {
+      "sharedStepId": "22222222-2222-2222-2222-222222222222",
+      "action": "",
+      "expected": "",
+      "testData": ""
+    },
+    {
+      "action": "Submit credentials",
+      "expected": "User is authenticated",
+      "testData": "user=e2e"
+    }
+  ],
+  "preconditionSteps": [
+    {
+      "action": "Stand is available",
+      "expected": "API responds",
+      "testData": ""
+    }
+  ],
+  "postconditionSteps": [],
+  "attributes": [
+    {
+      "id": "44444444-4444-4444-4444-444444444441",
+      "value": "cloud"
+    },
+    {
+      "id": "44444444-4444-4444-4444-444444444442",
+      "value": "Alpha"
+    }
+  ],
+  "tags": ["e2e", "importer"],
+  "attachments": ["note.txt"],
+  "iterations": [
+    {
+      "parameters": [
+        { "name": "ImporterE2E-Browser", "value": "chrome" }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "url": "https://example.com/importer-e2e",
+      "title": "E2E spec",
+      "description": "fixture link",
+      "type": "Related"
+    }
+  ]
+}
