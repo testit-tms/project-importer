@@ -55,7 +55,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             PROJECT_NAME="ci-${REPO_SLUG}-run-${{ github.run_id }}"
           else
-            PROJECT_NAME="ci-${REPO_SLUG}-pr-${{ github.event.pull_request.number }}"
+            PROJECT_NAME="ci-${REPO_SLUG}-pr-${{ github.event.pull_request.number }}-${{ github.run_id }}"
           fi
           echo "TMS_CI_PROJECT_NAME=${PROJECT_NAME}" >> "$GITHUB_ENV"
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -16,9 +17,9 @@ EXPECTED_WORK_ITEMS = {
 }
 
 
-def env(name: str) -> str:
+def env(name: str, required: bool = True) -> str:
     value = os.environ.get(name, "").strip()
-    if not value:
+    if required and not value:
         raise SystemExit(f"{name} is required")
     return value
 
@@ -29,25 +30,38 @@ def base_url() -> str:
 
 def request(method: str, path: str, body: dict | None = None):
     data = None if body is None else json.dumps(body).encode()
-    req = urllib.request.Request(
-        f"{base_url()}{path}",
-        data=data,
-        method=method,
-        headers={
-            "Authorization": f"PrivateToken {env('TMS_PRIVATE_TOKEN')}",
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            raw = resp.read()
-            return json.loads(raw) if raw else None
-    except urllib.error.HTTPError as ex:
-        if ex.code == 404:
-            return None
-        detail = ex.read().decode(errors="replace")
-        raise SystemExit(f"{method} {path} -> {ex.code}: {detail}") from ex
+    last_error: Exception | None = None
+    for attempt in range(1, 5):
+        req = urllib.request.Request(
+            f"{base_url()}{path}",
+            data=data,
+            method=method,
+            headers={
+                "Authorization": f"PrivateToken {env('TMS_PRIVATE_TOKEN')}",
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                raw = resp.read()
+                return json.loads(raw) if raw else None
+        except urllib.error.HTTPError as ex:
+            if ex.code == 404:
+                return None
+            if ex.code >= 500 and attempt < 4:
+                print(f"WARN: {method} {path} -> {ex.code}, retry {attempt}", file=sys.stderr)
+                time.sleep(attempt)
+                continue
+            detail = ex.read().decode(errors="replace")
+            raise SystemExit(f"{method} {path} -> {ex.code}: {detail}") from ex
+        except OSError as ex:
+            last_error = ex
+            if attempt == 4:
+                break
+            print(f"WARN: {method} {path} failed: {ex}, retry {attempt}", file=sys.stderr)
+            time.sleep(attempt)
+    raise SystemExit(f"{method} {path} failed after retries: {last_error}")
 
 
 def search_projects(name: str | None = None) -> list[dict]:
@@ -88,7 +102,7 @@ def archive_by_name(name: str) -> None:
 def archive_matching(prefix: str, suffix: str) -> None:
     matched = [
         p for p in search_projects()
-        if str(p.get("name", "")).startswith(prefix) and str(p.get("name", "")).endswith(suffix)
+        if str(p.get("name", "")).startswith(prefix) and (not suffix or str(p.get("name", "")).endswith(suffix))
     ]
     for project in matched:
         archive_project(project["id"])
@@ -155,7 +169,7 @@ def main(argv: list[str]) -> None:
     elif cmd == "cleanup-name":
         archive_by_name(env("TMS_CI_PROJECT_NAME"))
     elif cmd == "cleanup-pr":
-        archive_matching(env("TMS_CI_NAME_PREFIX"), env("TMS_CI_NAME_SUFFIX"))
+        archive_matching(env("TMS_CI_NAME_PREFIX"), env("TMS_CI_NAME_SUFFIX", required=False))
     else:
         raise SystemExit(f"unknown command: {cmd}")
 

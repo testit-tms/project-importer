@@ -23,6 +23,6 @@ jobs:
       - name: Archive CI projects for this PR
         run: |
           REPO_SLUG="${GITHUB_REPOSITORY##*/}"
-          export TMS_CI_NAME_PREFIX="ci-${REPO_SLUG}-"
-          export TMS_CI_NAME_SUFFIX="-pr-${{ github.event.pull_request.number }}"
+          export TMS_CI_NAME_PREFIX="ci-${REPO_SLUG}-pr-${{ github.event.pull_request.number }}"
+          export TMS_CI_NAME_SUFFIX=""
           python3 ci/e2e.py cleanup-pr

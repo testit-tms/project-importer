@@ -279,6 +279,30 @@ namespace ImporterTests
         }
 
         [Test]
+        public async Task GetProject_WhenProjectIsDeleted_ReturnsGuidEmpty()
+        {
+            var projectName = "ArchivedProject";
+            _projectsApiMock
+                .Setup(x => x.AdaptersProjectsSearchPostAsync(
+                    null, null, null!, null!, null!,
+                    It.Is<ProjectsFilterModel>(f => f.Name == projectName && f.IsDeleted == false),
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new List<ProjectApiResult>
+                {
+                    new(Guid.NewGuid(), "", projectName, false, true, 1, Guid.NewGuid())
+                });
+
+            _appConfigMock.Setup(x => x.Value).Returns(new AppConfig
+            {
+                Tms = new TmsConfig { ImportToExistingProject = false }
+            });
+
+            var result = await _clientAdapter.GetProject(projectName);
+
+            Assert.That(result, Is.EqualTo(Guid.Empty));
+        }
+
+        [Test]
         public void GetProject_WhenApiThrowsException_LogsAndRethrows()
         {
             // Arrange
