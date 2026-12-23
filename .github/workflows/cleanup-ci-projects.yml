@@ -1,0 +1,28 @@
+name: Cleanup CI TMS projects
+run-name: "cleanup CI projects PR #${{ github.event.pull_request.number }}"
+
+on:
+  pull_request:
+    types: [closed]
+
+concurrency:
+  group: e2e-${{ github.repository }}-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+env:
+  TMS_URL: ${{ secrets.TESTIT_URL }}
+  TMS_PRIVATE_TOKEN: ${{ secrets.TESTIT_PRIVATE_TOKEN }}
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Archive CI projects for this PR
+        run: |
+          REPO_SLUG="${GITHUB_REPOSITORY##*/}"
+          export TMS_CI_NAME_PREFIX="ci-${REPO_SLUG}-pr-${{ github.event.pull_request.number }}"
+          export TMS_CI_NAME_SUFFIX=""
+          python3 ci/e2e.py cleanup-pr

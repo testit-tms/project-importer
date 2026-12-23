@@ -1,0 +1,115 @@
+name: E2E
+run-name: "#${{ github.run_number }} e2e by ${{ github.triggering_actor }}"
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch:
+
+env:
+  TMS_URL: ${{ secrets.TESTIT_URL }}
+  TMS_PRIVATE_TOKEN: ${{ secrets.TESTIT_PRIVATE_TOKEN }}
+
+concurrency:
+  group: e2e-${{ github.repository }}-pr-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  check-label:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - name: Check run-e2e label or workflow_dispatch
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || \
+             [ "${{ contains(github.event.pull_request.labels.*.name, 'run-e2e') }}" = "true" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  import:
+    needs: check-label
+    if: needs.check-label.outputs.should_run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Publish importer
+        run: |
+          dotnet publish Importer/Importer.csproj \
+            -c Release -r linux-x64 --self-contained true \
+            -o ./publish
+
+      - name: Prepare fixture and TMS config
+        run: |
+          REPO_SLUG="${GITHUB_REPOSITORY##*/}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            PROJECT_NAME="ci-${REPO_SLUG}-run-${{ github.run_id }}"
+          else
+            PROJECT_NAME="ci-${REPO_SLUG}-pr-${{ github.event.pull_request.number }}-${{ github.run_id }}"
+          fi
+          echo "TMS_CI_PROJECT_NAME=${PROJECT_NAME}" >> "$GITHUB_ENV"
+
+          EXPORT_DIR="${GITHUB_WORKSPACE}/e2e-export"
+          rm -rf "$EXPORT_DIR"
+          cp -a ci/fixture "$EXPORT_DIR"
+          python3 - <<PY
+          from pathlib import Path
+          p = Path("${EXPORT_DIR}/main.json")
+          p.write_text(p.read_text().replace("CI_PROJECT_NAME", "${PROJECT_NAME}"))
+          PY
+
+          cat > ./publish/tms.config.json <<EOF
+          {
+            "resultPath": "${EXPORT_DIR}",
+            "tms": {
+              "url": "${TMS_URL}",
+              "privateToken": "${TMS_PRIVATE_TOKEN}",
+              "certValidation": false,
+              "importToExistingProject": false,
+              "projectName": "${PROJECT_NAME}",
+              "timeout": 600,
+              "sanitizeHtmlContent": true
+            }
+          }
+          EOF
+
+      - name: Archive leftover CI project
+        run: python3 ci/e2e.py prepare
+
+      - name: Run importer
+        working-directory: ./publish
+        run: |
+          chmod +x ./Importer
+          ./Importer
+          if [ -d ../e2e-export/import_error_logs ] && [ -n "$(ls -A ../e2e-export/import_error_logs 2>/dev/null)" ]; then
+            echo "Importer wrote error logs:"
+            ls -la ../e2e-export/import_error_logs
+            exit 1
+          fi
+
+      - name: Validate imported project
+        run: python3 ci/e2e.py validate
+
+      - name: Upload importer logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: importer-e2e-logs
+          path: |
+            ./publish/logs
+            ./e2e-export/import_error_logs
+          if-no-files-found: ignore
+
+      - name: Archive workflow_dispatch CI project
+        if: always() && github.event_name == 'workflow_dispatch' && env.TMS_CI_PROJECT_NAME != ''
+        run: python3 ci/e2e.py cleanup-name

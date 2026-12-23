@@ -127,13 +127,13 @@ public class ClientAdapter(
             var projects = await
                 projectsApi.AdaptersProjectsSearchPostAsync(
                     null, null, null!, null!, null!,
-                    new ProjectsFilterModel(name));
+                    new ProjectsFilterModel(name, isDeleted: false));
 
             logger.LogDebug("Got projects {@Project} by name {Name}", projects, name);
 
             if (projects.Count != 0)
                 foreach (var project in projects)
-                    if (project.Name == name)
+                    if (project.Name == name && !project.IsDeleted)
                     {
                         logger.LogInformation("Got project {Name} with id {Id}", project.Name, project.Id);
 

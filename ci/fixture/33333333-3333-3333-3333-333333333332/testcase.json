@@ -1,0 +1,23 @@
+{
+  "id": "33333333-3333-3333-3333-333333333332",
+  "name": "Simple Case",
+  "description": "Minimal imported test case",
+  "state": "NotReady",
+  "priority": "Low",
+  "sectionId": "11111111-1111-1111-1111-111111111111",
+  "duration": 60000,
+  "steps": [
+    {
+      "action": "Open dashboard",
+      "expected": "Dashboard is shown",
+      "testData": ""
+    }
+  ],
+  "preconditionSteps": [],
+  "postconditionSteps": [],
+  "attributes": [],
+  "tags": ["e2e"],
+  "attachments": [],
+  "iterations": [],
+  "links": []
+}
