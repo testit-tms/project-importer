@@ -1,9 +1,9 @@
-﻿using Importer.Models;
+﻿using Importer.Client;
+using Importer.Models;
 using Importer.Validators;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Polly;
 
 namespace Importer.Extensions;
 
@@ -27,16 +27,14 @@ public static class ServiceCollectionExtensions
 
     public static void RegisterClient(this IServiceCollection services)
     {
+        services.AddTransient<TmsNetworkRetryHandler>();
         services.AddHttpClient("ClientApi", (sp, client) =>
             {
-                var config = sp.GetRequiredService<IOptions<AppConfig>>();
-                client.Timeout = TimeSpan.FromSeconds(config.Value.Tms.Timeout);
+                // Per-attempt timeout stays on the API client. The HttpClient timeout
+                // would otherwise cover the whole retry sequence and cut it short.
+                client.Timeout = Timeout.InfiniteTimeSpan;
             })
-            .AddPolicyHandler((provider, request) =>
-                // GET requests only policy    
-                request.Method == HttpMethod.Get
-                    ? provider.GetRetryPolicy()
-                    : Policy.NoOpAsync<HttpResponseMessage>())
+            .AddHttpMessageHandler<TmsNetworkRetryHandler>()
             .ConfigurePrimaryHttpMessageHandler(sp =>
             {
                 var handler = new SocketsHttpHandler

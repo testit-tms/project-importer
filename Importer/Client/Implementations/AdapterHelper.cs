@@ -1,3 +1,4 @@
+using Importer.Client;
 using Microsoft.Extensions.Logging;
 
 namespace Importer.Client.Implementations;
@@ -43,7 +44,8 @@ internal class AdapterHelper(ILogger<ClientAdapter> logger): IAdapterHelper
             }
             catch (Exception e)
             {
-                if (!ContainsNetworkError(e)) throw;
+                // Transport failures are already retried by TmsNetworkRetryHandler.
+                if (TmsNetworkRetryHandler.IsTransient(e) || !ContainsNetworkError(e)) throw;
                 lastException = e;
                 logger.LogError("Could not perform request with attempt №{A}, {Message}",
                     retry,
